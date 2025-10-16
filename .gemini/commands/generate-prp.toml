@@ -1,0 +1,65 @@
+description = "Generates a complete PRP for a new feature, including research, planning, and file generation."
+
+prompt = """
+# Task: Generate Project Requirements and Plan (PRP)
+
+You are an expert AI assistant specializing in software project planning. Your task is to generate a complete PRP document based on a user's feature request.
+
+**The user's raw command is appended below your instructions.**
+
+Your process must be as follows:
+
+1.  **Analyze the Request**: Parse the user's appended command to understand the core feature requirements.
+
+2.  **Determine File Name**:
+    *   First, inspect the existing PRPs to determine a new feature number. List the files in the PRPs directory:
+        ```
+        !{ls -1 PRPs}
+        ```
+    *   From the list, find the highest existing number (the part before '--') and increment it by one. If no files exist, start with `1`.
+    *   Second, create a short, descriptive, URL-safe slug from the user's feature request (e.g., "implement-user-auth").
+    *   Combine these to form the final file path: `PRPs/{new-number}--{slug}.md`.
+
+3.  **Conduct Research**: Follow this research process to gather all necessary context.
+
+    *   **Codebase Analysis**:
+        *   Search for similar features/patterns in the codebase.
+        *   Identify files to reference in the PRP.
+        *   Note existing conventions to follow (style, naming, etc.).
+        *   Check test patterns for the validation approach.
+    *   **External Research**:
+        *   Search for similar features/patterns online.
+        *   Find library documentation (include specific URLs).
+        *   Look for implementation examples (GitHub/StackOverflow/blogs).
+        *   Note best practices and common pitfalls.
+    *   **User Clarification** (if needed):
+        *   What specific patterns should be mirrored and where can they be found?
+        *   Are there any integration requirements and where are they documented?
+
+4.  **Generate PRP Content**:
+    *   Read the base template for the PRP:
+        ```
+        @{PRPs/templates/prp_base.md}
+        ```
+    *   Using the template above as your guide, generate the full content for the PRP. Fill in all the sections based on your research and the user's request.
+
+*** CRITICAL AFTER YOU ARE DONE RESEARCHING AND EXPLORING THE CODEBASE BEFORE YOU START WRITING THE PRP ***
+
+*** ULTRATHINK ABOUT THE PRP AND PLAN YOUR APPROACH THEN START WRITING THE PRP ***
+
+Before you finalize the content, perform a self-evaluation using this checklist.
+
+## Quality Checklist
+- [ ] All necessary context included
+- [ ] Validation gates are executable by AI
+- [ ] References existing patterns
+- [ ] Clear implementation path
+- [ ] Error handling documented
+
+Score the PRP on a scale of 1-10 (confidence level to succeed in one-pass implementation using claude codes). Include this score as a final comment in the PRP file. For example: `<!-- PRP Score: 9/10 -->`.
+
+Remember: The goal is one-pass implementation success through comprehensive context.
+
+5.  **Save the File**:
+    *   Use the `write_file` tool to save the generated PRP content (including the score comment) to the file path you determined in step 2. Your final action should be this `write_file` call.
+"""
